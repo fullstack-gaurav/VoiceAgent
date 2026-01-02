@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voicerag"
+version = "0.1.0"
+description = "Voice-first, graph-based RAG modelled on LightRAG"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "networkx",
+    "nano-vectordb",
+    "tiktoken",
+    "tenacity",
+    "pydantic>=2",
+    "python-dotenv",
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+    "redis",
+    "upstash-redis",
+    "celery",
+    "pytz",
+]
+
+[project.optional-dependencies]
+api = ["websockets", "pyjwt"]
+llm = ["openai", "ollama", "anthropic", "google-genai"]
+parsers = ["pypdf", "python-docx"]
+voice = ["faster-whisper", "silero-vad", "webrtcvad", "piper-tts", "deepgram-sdk", "elevenlabs", "soundfile"]
+storage = ["faiss-cpu", "asyncpg", "pgvector", "neo4j"]
+eval = ["ragas", "jiwer"]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["oraterag*"]

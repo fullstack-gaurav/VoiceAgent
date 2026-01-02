@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/inputs/*
+data/rag_storage/*
+!data/**/.gitkeep
+webui/node_modules/
+webui/dist/
+.pytest_cache/
+.ruff_cache/

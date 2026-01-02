@@ -1,0 +1,2 @@
+[console_scripts]
+voicerag-server = voicerag.api.server:app

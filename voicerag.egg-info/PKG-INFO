@@ -1,0 +1,46 @@
+Metadata-Version: 2.4
+Name: voicerag
+Version: 0.1.0
+Summary: Voice-first, graph-based RAG modelled on LightRAG
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: networkx
+Requires-Dist: nano-vectordb
+Requires-Dist: tiktoken
+Requires-Dist: tenacity
+Requires-Dist: pydantic>=2
+Requires-Dist: python-dotenv
+Provides-Extra: api
+Requires-Dist: fastapi; extra == "api"
+Requires-Dist: uvicorn[standard]; extra == "api"
+Requires-Dist: python-multipart; extra == "api"
+Requires-Dist: websockets; extra == "api"
+Requires-Dist: pyjwt; extra == "api"
+Provides-Extra: llm
+Requires-Dist: openai; extra == "llm"
+Requires-Dist: ollama; extra == "llm"
+Requires-Dist: anthropic; extra == "llm"
+Requires-Dist: google-genai; extra == "llm"
+Provides-Extra: parsers
+Requires-Dist: pypdf; extra == "parsers"
+Requires-Dist: python-docx; extra == "parsers"
+Provides-Extra: voice
+Requires-Dist: faster-whisper; extra == "voice"
+Requires-Dist: silero-vad; extra == "voice"
+Requires-Dist: webrtcvad; extra == "voice"
+Requires-Dist: piper-tts; extra == "voice"
+Requires-Dist: deepgram-sdk; extra == "voice"
+Requires-Dist: elevenlabs; extra == "voice"
+Requires-Dist: soundfile; extra == "voice"
+Provides-Extra: storage
+Requires-Dist: faiss-cpu; extra == "storage"
+Requires-Dist: asyncpg; extra == "storage"
+Requires-Dist: pgvector; extra == "storage"
+Requires-Dist: neo4j; extra == "storage"
+Provides-Extra: eval
+Requires-Dist: ragas; extra == "eval"
+Requires-Dist: jiwer; extra == "eval"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-asyncio; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
