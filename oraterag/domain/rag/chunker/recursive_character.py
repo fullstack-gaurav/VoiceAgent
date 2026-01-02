@@ -13,6 +13,8 @@ class Chunk:
 
 
 class RecursiveTextChunker(BaseChunker):
+    strategy_name = "recursive"
+    
     def __init__(
         self,
         chunk_size: int = 80,

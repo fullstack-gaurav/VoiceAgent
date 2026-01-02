@@ -15,6 +15,8 @@ class StructuredChunk:
 
 
 class MarkdownStructureChunker(BaseChunker):
+    strategy_name = "structured"
+
     def __init__(self, max_section_chars: int = 1200, chunk_overlap: int = 120):
         self.splitter = RecursiveTextChunker(
             chunk_size=max_section_chars,
@@ -74,17 +76,17 @@ class MarkdownStructureChunker(BaseChunker):
 
         flush_section()
         return chunks
-    
-sample_doc = """# Lending Policy
-## Eligibility
-Minimum tenure is 12 months.
 
-### Documentation
-Submit bank statements and tax returns.
-"""
+# sample_doc = """# Lending Policy
+# ## Eligibility
+# Minimum tenure is 12 months.
 
-struct_chunker = MarkdownStructureChunker(max_section_chars=600, chunk_overlap=50)
-doc_chunks = struct_chunker.chunk(sample_doc, metadata={"doc_id": "policy_01"})
+# ### Documentation
+# Submit bank statements and tax returns.
+# """
 
-for c in doc_chunks:
-    print(c.index, c.heading_path, "->", c.text)    
+# struct_chunker = MarkdownStructureChunker(max_section_chars=600, chunk_overlap=50)
+# doc_chunks = struct_chunker.chunk(sample_doc, metadata={"doc_id": "policy_01"})
+
+# for c in doc_chunks:
+#     print(c.index, c.heading_path, "->", c.text)    

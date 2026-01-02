@@ -20,6 +20,8 @@ dependencies = [
     "python-multipart",
     "redis",
     "upstash-redis",
+    "upstash-vector",
+    "openai",
     "celery",
     "pytz",
 ]

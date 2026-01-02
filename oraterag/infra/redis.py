@@ -1,13 +1,13 @@
 from upstash_redis import Redis
-from oraterag.config.redisconfig import redis_config
+from oraterag.config.databaseconfig import database_config
 import redis as sync_redis
 import json
 import asyncio
 
-redis = Redis(url = redis_config.REDIS_URL, 
-              token = redis_config.REDIS_TOKEN)
+redis = Redis(url = database_config.REDIS_URL, 
+              token = database_config.REDIS_TOKEN)
 
-_sync_redis = sync_redis.Redis.from_url(redis_config.REDIS_TCP_URL, decode_responses=True)
+_sync_redis = sync_redis.Redis.from_url(database_config.REDIS_TCP_URL, decode_responses=True)
 
 def emit_section_event(run_id: str, section: str, status: str, payload: dict | None = None) -> None:
     """Call from any code block, service, or Celery worker when a section finishes."""

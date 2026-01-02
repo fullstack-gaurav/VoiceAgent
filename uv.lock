@@ -7311,6 +7311,18 @@ wheels = [
 ]
 
 [[package]]
+name = "upstash-vector"
+version = "0.8.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/56/68/04edd26e8f6bacb6da58d2141f3b5778aa342a07150e0b2d79070b7c55e2/upstash_vector-0.8.1.tar.gz", hash = "sha256:8c224a28d2e7e6909b3ad83d04bd243ae5caaf1022a6f63f3f19bfd12783819c", size = 19098, upload-time = "2026-11-24T08:00:05.185Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/03/57/46cf4b6059ccbbb6c5f9a769dbafcda907f3cf6d69d2167b5cba396a76e5/upstash_vector-0.8.1-py3-none-any.whl", hash = "sha256:96ab680c9365e591888943619fef3943c98a26c4a742533c461f19ee2dbc9021", size = 18883, upload-time = "2026-11-24T08:00:06.033Z" },
+]
+
+[[package]]
 name = "urllib3"
 version = "2.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -7529,6 +7541,7 @@ dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "openai" },
     { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "python-multipart", version = "0.0.32", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -7539,6 +7552,7 @@ dependencies = [
     { name = "tenacity" },
     { name = "tiktoken" },
     { name = "upstash-redis" },
+    { name = "upstash-vector" },
     { name = "uvicorn", version = "0.54.0", source = { registry = "https://pypi.org/simple" }, extra = ["standard"], marker = "python_full_version < '3.11'" },
     { name = "uvicorn", version = "0.55.0", source = { registry = "https://pypi.org/simple" }, extra = ["standard"], marker = "python_full_version >= '3.11'" },
 ]
@@ -7602,6 +7616,7 @@ requires-dist = [
     { name = "networkx" },
     { name = "numpy" },
     { name = "ollama", marker = "extra == 'llm'" },
+    { name = "openai" },
     { name = "openai", marker = "extra == 'llm'" },
     { name = "pgvector", marker = "extra == 'storage'" },
     { name = "piper-tts", marker = "extra == 'voice'" },
@@ -7622,6 +7637,7 @@ requires-dist = [
     { name = "tenacity" },
     { name = "tiktoken" },
     { name = "upstash-redis" },
+    { name = "upstash-vector" },
     { name = "uvicorn", extras = ["standard"] },
     { name = "webrtcvad", marker = "extra == 'voice'" },
     { name = "websockets", marker = "extra == 'api'" },

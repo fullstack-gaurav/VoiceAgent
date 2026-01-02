@@ -1,7 +1,7 @@
 
 from typing import AsyncGenerator
 import redis.asyncio as aioredis
-from oraterag.config.redisconfig import redis_config
+from oraterag.config.databaseconfig import database_config
 from fastapi.responses import StreamingResponse
 from fastapi import APIRouter
 import json
@@ -10,7 +10,7 @@ import asyncio
 event_router = APIRouter(prefix="/v1/Orate-rag", tags=['Document'])
 
 async def sse_event_stream(run_id: str) -> AsyncGenerator[str, None]:
-    r = aioredis.from_url(redis_config.REDIS_TCP_URL, decode_responses=True)
+    r = aioredis.from_url(database_config.REDIS_TCP_URL, decode_responses=True)
     pubsub = r.pubsub()
     await pubsub.subscribe(f"sse:{run_id}")
 

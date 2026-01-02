@@ -5,7 +5,7 @@ from oraterag.domain.rag.parser.text import TextParser
 
 parser_mapper = {
     'text': TextParser(),
-    'audio': TextParser
+    'audio': TextParser()
     }
 
 class ParseHandler:

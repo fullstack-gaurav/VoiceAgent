@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-class RedisConfig:
+class DatabaseConfig:
     _lock = Lock()
     _instance = None
     
@@ -18,8 +18,9 @@ class RedisConfig:
 
     def __init__(self):
         self.REDIS_URL = os.getenv("REDIS_URL", None)
-        self.REDIS_TOKEN = os.getenv("REDIS_TOKEN", None)
-        # Pub/sub and Celery need the TCP endpoint (rediss://...), not the Upstash REST URL.
+        self.REDIS_TOKEN = os.getenv("REDIS_TOKEN", None)        
         self.REDIS_TCP_URL = os.getenv("REDIS_TCP_URL", None)
+        self.UPSTASH_VECTOR_REST_URL = os.getenv("UPSTASH_VECTOR_REST_URL", None)
+        self.UPSTASH_VECTOR_REST_TOKEN = os.getenv("UPSTASH_VECTOR_REST_TOKEN", None)
 
-redis_config = RedisConfig()
+database_config = DatabaseConfig()
