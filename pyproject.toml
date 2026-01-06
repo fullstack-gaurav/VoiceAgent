@@ -22,6 +22,7 @@ dependencies = [
     "upstash-redis",
     "upstash-vector",
     "openai",
+    "typer",
     "celery",
     "pytz",
 ]
@@ -34,6 +35,9 @@ voice = ["faster-whisper", "silero-vad", "webrtcvad", "piper-tts", "deepgram-sdk
 storage = ["faiss-cpu", "asyncpg", "pgvector", "neo4j"]
 eval = ["ragas", "jiwer"]
 dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[project.scripts]
+oraterag = "oraterag.cli.main:app"
 
 [tool.setuptools.packages.find]
 include = ["oraterag*"]

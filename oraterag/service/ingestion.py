@@ -24,7 +24,7 @@ class IngestionPipelineRequest(BaseModel):
 class IngestionService:
 
     @staticmethod
-    def run(document_id, run_id, file_path, content_data, document_type):
+    def run(document_id, run_id, file_path, content_data, document_type) -> int:
         """
         1. Parser the text
         2. Check if the text is valid or not
@@ -52,3 +52,5 @@ class IngestionService:
         logger.info(f"saving the log at {LOG_FILE}")
         with LOG_FILE.open("a", encoding="utf-8") as f:
             f.write(f"{run_id} - {datetime.now(pytz.timezone("Asia/Kolkata"))}\n")
+
+        return stored_count
