@@ -37,7 +37,7 @@ def _tooltip(*lines: str) -> str:
 
 
 def render_graph_html(graph: nx.Graph, output: Path, highlight: str | None = None) -> Path:
-    net = Network(height="900px", width="100%", bgcolor="#ffffff", font_color="#222222",
+    net = Network(height="85vh", width="100%", bgcolor="#ffffff", font_color="#222222",
                   cdn_resources="remote", select_menu=False, filter_menu=True)
 
     degrees = dict(graph.degree)
@@ -51,7 +51,7 @@ def render_graph_html(graph: nx.Graph, output: Path, highlight: str | None = Non
             borderWidth=4 if name == highlight else 1,
             title=_tooltip(f"{name}  [{entity_type}]", data.get("description", ""),
                            f"Sources: {data.get('source_id', '').replace(GRAPH_FIELD_SEP, ', ')}"),
-            group=entity_type,
+            entity_type=entity_type,
         )
 
     for source, target, data in graph.edges(data=True):

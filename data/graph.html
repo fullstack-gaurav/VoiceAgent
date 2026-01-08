@@ -230,7 +230,7 @@ function highlightFilter(filter) {
 
              #mynetwork {
                  width: 100%;
-                 height: 900px;
+                 height: 85vh;
                  background-color: #ffffff;
                  border: 1px solid lightgray;
                  position: relative;
@@ -453,7 +453,7 @@ function highlightFilter(filter) {
                   
 
                   // parsing and collecting nodes and edges from the python
-                  nodes = new vis.DataSet([{"borderWidth": 1, "font": {"color": "#222222"}, "group": "Organization", "id": "Acme Corp", "label": "Acme Corp", "shape": "dot", "size": 16, "title": "Acme Corp  [Organization]\nAcme Corp is a company that operates in various sectors and is known for its innovative solutions.\nSources: document-22e5ab62-621d-4c:0"}, {"borderWidth": 1, "font": {"color": "#222222"}, "group": "Location", "id": "Delhi", "label": "Delhi", "shape": "dot", "size": 16, "title": "Delhi  [Location]\nDelhi is the capital city of India, known for its rich history and cultural heritage.\nSources: document-22e5ab62-621d-4c:0"}]);
+                  nodes = new vis.DataSet([{"borderWidth": 1, "color": "#4e79a7", "entity_type": "Organization", "font": {"color": "#222222"}, "id": "Acme Corp", "label": "Acme Corp", "shape": "dot", "size": 16, "title": "Acme Corp  [Organization]\nAcme Corp is a company that operates in various sectors and is known for its innovative solutions.\nSources: document-22e5ab62-621d-4c:0"}, {"borderWidth": 1, "color": "#59a14f", "entity_type": "Location", "font": {"color": "#222222"}, "id": "Delhi", "label": "Delhi", "shape": "dot", "size": 16, "title": "Delhi  [Location]\nDelhi is the capital city of India, known for its rich history and cultural heritage.\nSources: document-22e5ab62-621d-4c:0"}]);
                   edges = new vis.DataSet([{"from": "Acme Corp", "label": "headquartered in", "title": "Acme Corp \u2014 Delhi\nKeywords: headquartered in\nAcme Corp is located in Delhi, where its main office is situated.\nWeight: 1.0", "to": "Delhi", "width": 2.0}]);
 
                   nodeColors = {};
