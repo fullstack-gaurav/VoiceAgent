@@ -24,10 +24,14 @@ def _ingest(content: str, source: str, document_type: str, document_id: Optional
     run_id = create_id("runid")
     typer.echo(f"Ingesting {source}  (document_id={document_id}, run_id={run_id})")
 
-    stored = IngestionService.run(document_id, run_id, source, content, document_type)
+    summary = IngestionService.run(document_id, run_id, source, content, document_type)
 
-    typer.secho(f"Done: {stored} chunks stored for {document_id}", fg=typer.colors.GREEN)
-    return stored
+    typer.secho(f"Done: {summary['chunks_stored']} chunks, {summary['entities']} entities, "
+                f"{summary['relations']} relations for {document_id}", fg=typer.colors.GREEN)
+    if summary["failed_chunks"]:
+        typer.secho(f"Extraction failed for chunks: {', '.join(summary['failed_chunks'])}",
+                    fg=typer.colors.YELLOW)
+    return summary["chunks_stored"]
 
 
 def _read_text_file(path: Path) -> str:
@@ -81,6 +85,90 @@ def ingest_folder(
     typer.echo(f"\n{len(files) - len(failed)}/{len(files)} files ingested, {total} chunks stored")
     if failed:
         raise typer.Exit(code=1)
+
+
+graph_app = typer.Typer(help="Inspect the knowledge graph.", no_args_is_help=True)
+app.add_typer(graph_app, name="graph")
+
+
+def _graph():
+    from oraterag.domain.rag.extraction.extraction_handler import get_graph
+    return get_graph()
+
+
+@graph_app.command("stats")
+def graph_stats():
+    """Show node/edge counts and entity types."""
+    stats = _graph().stats()
+    typer.echo(f"Graph file: {stats['path']}")
+    typer.echo(f"Entities: {stats['nodes']}   Relations: {stats['edges']}")
+    for entity_type, count in stats["entity_types"].items():
+        typer.echo(f"  {entity_type:<15} {count}")
+
+
+@graph_app.command("search")
+def graph_search(query: str = typer.Argument(..., help="Part of an entity name (case-insensitive).")):
+    """Find entities whose name contains QUERY."""
+    graph = _graph()
+    names = graph.search_nodes(query)
+    if not names:
+        typer.secho("No matching entities", fg=typer.colors.YELLOW)
+        raise typer.Exit(code=1)
+    for name in names:
+        node = graph.get_node(name)
+        typer.echo(f"{name}  [{node.get('entity_type')}]  ({graph.node_degree(name)} relations)")
+
+
+@graph_app.command("entity")
+def graph_entity(name: str = typer.Argument(..., help="Exact entity name.")):
+    """Show an entity's description and its relations."""
+    from oraterag.domain.rag.extraction.prompts import GRAPH_FIELD_SEP
+
+    graph = _graph()
+    node = graph.get_node(name)
+    if node is None:
+        typer.secho(f"Entity '{name}' not found. Try: graph search \"{name}\"", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+
+    typer.secho(f"{name}  [{node.get('entity_type')}]", bold=True)
+    typer.echo(node.get("description", "").replace(GRAPH_FIELD_SEP, "\n"))
+    typer.echo(f"Sources: {node.get('source_id', '').replace(GRAPH_FIELD_SEP, ', ')}")
+
+    edges = graph.get_node_edges(name)
+    typer.echo(f"\nRelations ({len(edges)}):")
+    for u, v, data in edges:
+        other = v if u == name else u
+        typer.echo(f"  - {other}  [{data.get('keywords')}]  weight={data.get('weight')}")
+        typer.echo(f"      {data.get('description', '').replace(GRAPH_FIELD_SEP, ' | ')}")
+
+
+@graph_app.command("viz")
+def graph_viz(
+    output: Path = typer.Option(Path("data/graph.html"), "--output", "-o", help="Where to write the HTML file."),
+    entity: Optional[str] = typer.Option(None, "--entity", "-e", help="Only show this entity's neighbourhood."),
+    depth: int = typer.Option(2, "--depth", "-d", help="Hops around --entity to include."),
+    max_nodes: int = typer.Option(300, "--max-nodes", help="Keep only the best-connected nodes above this size."),
+    open_browser: bool = typer.Option(True, "--open/--no-open", help="Open the page in your browser."),
+):
+    """Write an interactive HTML view of the knowledge graph."""
+    import webbrowser
+    from oraterag.infra.kg.graph_visualizer import render_graph_html, select_subgraph
+
+    graph = _graph().graph
+    if graph.number_of_nodes() == 0:
+        typer.secho("The graph is empty. Ingest a document first.", fg=typer.colors.YELLOW)
+        raise typer.Exit(code=1)
+    try:
+        subgraph = select_subgraph(graph, entity, depth, max_nodes)
+    except KeyError:
+        typer.secho(f"Entity '{entity}' not found. Try: graph search \"{entity}\"", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+
+    path = render_graph_html(subgraph, output, highlight=entity).resolve()
+    typer.secho(f"Wrote {path}  ({subgraph.number_of_nodes()} entities, {subgraph.number_of_edges()} relations)",
+                fg=typer.colors.GREEN)
+    if open_browser:
+        webbrowser.open(path.as_uri())
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ services:
       - "8080:8080"
     volumes:
       - ./oraterag:/app/oraterag
+      - ./data:/app/data
     environment:
       DATABASE_URL: postgresql://ds:ds@host.docker.internal:5432/ds
       MONGODB_URL: mongodb://ds:ds@host.docker.internal:27017/?authSource=admin

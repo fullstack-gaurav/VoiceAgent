@@ -28,11 +28,8 @@ def ingestion_pipeline(self, document_id: str, run_id: str, content_data: str, f
     logger.info("IngestionService run started ")
     IngestionService.run(document_id, run_id, file_path, content_data, document_type)
 
-    # Celery results must be JSON-serializable, so return a dict rather than the dataclass.
     return asdict(IngestioRresponse(
-            document_id = document_id, 
-            ingestion_id = create_id("ingestion"),            
+            document_id = document_id,
+            ingestion_id = create_id("ingestion"),
             status = "queued"
     ))
-
-

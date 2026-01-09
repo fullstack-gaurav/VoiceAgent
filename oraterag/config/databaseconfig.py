@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from threading import Lock
 from dotenv import load_dotenv
 
@@ -22,5 +23,8 @@ class DatabaseConfig:
         self.REDIS_TCP_URL = os.getenv("REDIS_TCP_URL", None)
         self.UPSTASH_VECTOR_REST_URL = os.getenv("UPSTASH_VECTOR_REST_URL", None)
         self.UPSTASH_VECTOR_REST_TOKEN = os.getenv("UPSTASH_VECTOR_REST_TOKEN", None)
+        self.GRAPH_STORAGE_DIR = os.getenv(
+            "GRAPH_STORAGE_DIR", str(Path(__file__).resolve().parents[2] / "data" / "rag_storage")
+        )
 
 database_config = DatabaseConfig()

@@ -23,6 +23,7 @@ dependencies = [
     "upstash-vector",
     "openai",
     "typer",
+    "pyvis",
     "celery",
     "pytz",
 ]

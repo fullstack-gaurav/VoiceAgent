@@ -17,7 +17,8 @@ class VectorDatabase:
     def insert(self, id: str, embedding_vector: list[float], metadata: dict):
         self.insert_many([(id, embedding_vector, metadata)])
 
-    def insert_many(self, records: list[tuple[str, list[float], dict]], batch_size: int = 500):
+    def insert_many(self, records: list[tuple[str, list[float], dict]], batch_size: int = 500,
+                    namespace: str = ""):
         for id, embedding_vector, _ in records:
             if len(embedding_vector) != VECTOR_DIM:
                 raise ValueError(f"Vector {id} has dimension {len(embedding_vector)}, expected {VECTOR_DIM}")
@@ -27,7 +28,8 @@ class VectorDatabase:
                 vectors=[
                     Vector(id=id, vector=embedding_vector, metadata=metadata)
                     for id, embedding_vector, metadata in records[start : start + batch_size]
-                ]
+                ],
+                namespace=namespace,
             )
 
 vector_database = VectorDatabase()
