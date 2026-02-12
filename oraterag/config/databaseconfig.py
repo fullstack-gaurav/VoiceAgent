@@ -23,6 +23,10 @@ class DatabaseConfig:
         self.REDIS_TCP_URL = os.getenv("REDIS_TCP_URL", None)
         self.UPSTASH_VECTOR_REST_URL = os.getenv("UPSTASH_VECTOR_REST_URL", None)
         self.UPSTASH_VECTOR_REST_TOKEN = os.getenv("UPSTASH_VECTOR_REST_TOKEN", None)
+        # Optional live mirror of the graph; sync is skipped when NEO4J_URI is unset.
+        self.NEO4J_URI = os.getenv("NEO4J_URI", None)
+        self.NEO4J_USERNAME = os.getenv("NEO4J_USERNAME", "neo4j")
+        self.NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", None)
         self.GRAPH_STORAGE_DIR = os.getenv(
             "GRAPH_STORAGE_DIR", str(Path(__file__).resolve().parents[2] / "data" / "rag_storage")
         )

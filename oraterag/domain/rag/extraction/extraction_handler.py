@@ -16,6 +16,7 @@ from oraterag.domain.rag.extraction.extractor import EntityExtractor
 from oraterag.domain.rag.extraction.merger import KnowledgeGraphMerger
 from oraterag.domain.rag.extraction.schema import ExtractionResult
 from oraterag.infra.kg.networkx_graph import NetworkXGraphStorage
+from oraterag.infra.kg.neo4j_graph import get_neo4j_sync
 from oraterag.infra.llm.base import BaseLLM
 from oraterag.infra.llm import openai_llm  # noqa: F401  (registers the provider)
 from oraterag.infra.vectorstore.vectordb import vector_database
@@ -73,6 +74,7 @@ class ExtractionHandler:
                 edges.append(edge)
                 nodes.extend(placeholders)
 
+        _sync_neo4j(nodes, edges)
         _index_vectors(nodes, edges, vector_store, embedding_provider)
 
         result = ExtractionResult(
@@ -84,6 +86,17 @@ class ExtractionHandler:
         )
         logger.info(f"{document_id}: extraction done {result}")
         return result
+
+
+def _sync_neo4j(nodes: list[dict], edges: list[dict]) -> None:
+    """Best-effort mirror into Neo4j; the GraphML file stays the source of truth."""
+    try:
+        neo4j = get_neo4j_sync()
+        if neo4j and (nodes or edges):
+            neo4j.upsert_nodes(nodes)
+            neo4j.upsert_edges(edges)
+    except Exception as exc:
+        logger.warning(f"Neo4j sync failed (run `graph sync-neo4j` later to catch up): {exc}")
 
 
 def _index_vectors(nodes: list[dict], edges: list[dict], vector_store, embedding_provider: str) -> None:

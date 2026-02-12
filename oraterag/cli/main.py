@@ -142,6 +142,26 @@ def graph_entity(name: str = typer.Argument(..., help="Exact entity name.")):
         typer.echo(f"      {data.get('description', '').replace(GRAPH_FIELD_SEP, ' | ')}")
 
 
+@graph_app.command("sync-neo4j")
+def graph_sync_neo4j():
+    """Copy the whole knowledge graph into Neo4j (backfill, or catch up after Neo4j was down)."""
+    from oraterag.infra.kg.neo4j_graph import get_neo4j_sync
+
+    try:
+        neo4j = get_neo4j_sync()
+    except Exception as exc:
+        typer.secho(f"Cannot connect to Neo4j: {exc}\nIs it running? docker compose up -d neo4j",
+                    fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+    if neo4j is None:
+        typer.secho("NEO4J_URI is not set in .env", fg=typer.colors.RED)
+        raise typer.Exit(code=1)
+
+    node_count, edge_count = neo4j.sync_graph(_graph().graph)
+    typer.secho(f"Synced {node_count} entities and {edge_count} relations to Neo4j. "
+                f"Open http://localhost:7474", fg=typer.colors.GREEN)
+
+
 @graph_app.command("viz")
 def graph_viz(
     output: Path = typer.Option(Path("data/graph.html"), "--output", "-o", help="Where to write the HTML file."),

@@ -24,6 +24,7 @@ dependencies = [
     "openai",
     "typer",
     "pyvis",
+    "neo4j",
     "celery",
     "pytz",
 ]

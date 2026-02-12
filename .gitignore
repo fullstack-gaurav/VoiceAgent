@@ -4,6 +4,8 @@ __pycache__/
 .env
 data/inputs/*
 data/rag_storage/*
+data/neo4j/
+data/graph.html
 !data/**/.gitkeep
 webui/node_modules/
 webui/dist/

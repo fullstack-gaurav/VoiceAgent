@@ -11,6 +11,9 @@ services:
     environment:
       DATABASE_URL: postgresql://ds:ds@host.docker.internal:5432/ds
       MONGODB_URL: mongodb://ds:ds@host.docker.internal:27017/?authSource=admin
+      NEO4J_URI: bolt://neo4j:7687
+    depends_on:
+      - neo4j
     command:
       [
         "uvicorn", "oraterag.apps.api.main:app",
@@ -19,3 +22,14 @@ services:
         "--reload",
         "--reload-dir", "/app/oraterag",
       ]
+
+  neo4j:
+    image: neo4j:5.26-community
+    ports:
+      - "7474:7474"   # browser UI
+      - "7687:7687"   # bolt (driver)
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
+      NEO4J_server_memory_heap_max__size: 512m
+    volumes:
+      - ./data/neo4j:/data
